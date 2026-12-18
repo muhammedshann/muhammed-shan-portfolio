@@ -1,0 +1,80 @@
+.technical-skills { background: #e8e7e3; position: relative; height: 380svh; }
+.roadmap-screen { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding: 0; display: flex; flex-direction: column; }
+.folio .roadmap-screen > h2 { position: absolute; z-index: 2; top: clamp(20px, 4vh, 42px); left: 0; right: 0; text-align: center; font-size: clamp(32px, 3.6vw, 56px); font-weight: 400; letter-spacing: -.045em; margin: 0; line-height: 1; pointer-events: none; }
+.skill-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.skill-scene > svg { position: absolute; inset: 0; }
+.skill-popup {
+  --card-width: min(360px, calc(100% - 32px));
+  --card-left: clamp(16px, calc(var(--stop-x) - var(--card-width) / 2), calc(100% - var(--card-width) - 16px));
+  box-sizing: border-box; position: absolute; left: var(--card-left); width: var(--card-width);
+  bottom: calc(100% - var(--stop-y) + var(--roof)); padding: 18px 20px;
+  border: 1px solid #777c70; border-top: 3px solid var(--accent); border-radius: 12px; background: #fffcf4;
+  box-shadow: 0 5px 12px #23251d12; opacity: 0; transform: translateY(5px); pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+.skill-popup.arrived { opacity: 1; transform: none; }
+.skill-popup::after { content: ''; position: absolute; top: 100%; left: calc(var(--stop-x) - var(--card-left) - 5px); border: 6px solid transparent; border-top-color: #777c70; }
+.folio .skill-popup h3 { margin: 0; font-size: 24px; line-height: 1.1; letter-spacing: -.035em; }
+.folio .skill-popup p { margin: 6px 0 12px; font-size: 15px; line-height: 1.3; }
+.skill-popup ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 0; }
+.skill-popup li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.skill-popup img { width: 18px; height: 18px; object-fit: contain; }
+.skill-scene {
+  background-color: #e0e5d9;
+  background-image: radial-gradient(#a3b3a0 0.7px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technical-skills, .roadmap-screen { position: relative; height: auto; }
+  .folio .roadmap-screen > h2 { position: relative; top: auto; padding: 28px 16px 10px; background: #e0e5d9; }
+  .skill-scene { padding: 16px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 12px; }
+  .skill-scene > svg, .skill-popup::after { display: none; }
+  .skill-popup { position: static; width: auto; opacity: 1; transform: none; transition: none; max-height: none; }
+}
+
+.walker-step {
+  transform-box: view-box;
+}
+.walker-leg-front { transform-origin: 3px -22px; transform: rotate(var(--stride, 0deg)); }
+.walker-leg-back { transform-origin: -3px -22px; transform: rotate(var(--reverse-stride, 0deg)); }
+.walker-arm-front { transform-origin: -3px -35px; transform: rotate(var(--reverse-stride, 0deg)); }
+.walker-arm-back { transform-origin: 1px -36px; transform: rotate(var(--stride, 0deg)); }
+
+.walker-face { transition: opacity 180ms ease; overflow: visible; }
+.walker-head .smiling-face { opacity: 0; }
+.walker-head.smiling .neutral-face { opacity: 0; }
+.walker-head.smiling .smiling-face { opacity: 1; }
+
+/* Keep the animated journey in one viewport on narrow and short screens. */
+@media (prefers-reduced-motion: no-preference) {
+  .skill-scene-compact .skill-popup {
+    left: 12px;
+    right: 12px;
+    top: clamp(62px, 9svh, 80px);
+    bottom: auto;
+    width: auto;
+    padding: 12px 14px;
+  }
+  .skill-scene-compact .skill-popup::after,
+  .skill-scene-short .skill-popup::after { display: none; }
+  .folio .skill-scene-compact .skill-popup h3,
+  .folio .skill-scene-short .skill-popup h3 { font-size: clamp(16px, 4.5vw, 22px); }
+  .folio .skill-scene-compact .skill-popup p,
+  .folio .skill-scene-short .skill-popup p { font-size: 12px; margin: 4px 0 8px; }
+  .skill-scene-compact .skill-popup ul,
+  .skill-scene-short .skill-popup ul { gap: 5px 8px; }
+  .skill-scene-compact .skill-popup li,
+  .skill-scene-short .skill-popup li { font-size: 12px; gap: 4px; }
+  .skill-scene-compact .skill-popup img,
+  .skill-scene-short .skill-popup img { width: 14px; height: 14px; }
+  .skill-scene-short .skill-popup {
+    left: 65%;
+    top: 50%;
+    width: calc(35% - 12px);
+    bottom: auto;
+    padding: 12px;
+    transform: translateY(calc(-50% + 5px));
+  }
+  .skill-scene-short .skill-popup.arrived { transform: translateY(-50%); }
+}

@@ -3,10 +3,10 @@ import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../useTheme';
 
 const navItems = [
-  { name: 'How it works', href: '#process' },
-  { name: 'Why Me', href: '#why-me' },
-  { name: 'Work', href: '#projects' },
-  { name: 'About', href: '#about' },
+  { name: 'About Me', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#why-me' },
+  { name: 'Experience', href: '#experience' },
   { name: 'FAQs', href: '#faqs' },
 ];
 
@@ -52,7 +52,7 @@ export default function Header({ activeSection = 'home', onNavigate }) {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="group flex items-center gap-1.5 font-extrabold text-[17px] tracking-tight text-[#131311] dark:text-[#FAFAFA]"
+          className="mail-wordmark group flex items-center gap-1.5 font-extrabold text-[17px] tracking-tight text-[#131311] dark:text-[#FAFAFA]"
         >
           <span className="w-2.5 h-2.5 rounded-sm bg-[#C6FD50] border border-[#131311] inline-block" />
           <span>Muhammed</span>
@@ -60,7 +60,7 @@ export default function Header({ activeSection = 'home', onNavigate }) {
         </a>
 
         {/* ProjectOne Signature Dark Menu Capsule (Desktop) */}
-        <div className="hidden md:flex items-center gap-1 bg-[#131311] text-[#FAFAFA] rounded-[10px] p-1.5 shadow-md border border-[#20201D]">
+        <div className="mail-nav hidden md:flex items-center gap-1 bg-[#131311] text-[#FAFAFA] rounded-[10px] p-1.5 shadow-md border border-[#20201D]">
           {navItems.map((item) => {
             const sectionId = item.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -89,7 +89,7 @@ export default function Header({ activeSection = 'home', onNavigate }) {
             onClick={(e) => handleNavClick(e, '#contact')}
             className="hidden sm:inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider px-4 py-2 rounded-[9px] border-[1.5px] border-[#131311] bg-[#C6FD50] text-[#131311] shadow-[3px_2.5px_0px_0px_#131311] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1.5px_1px_0px_0px_#131311] transition-all"
           >
-            <span>Get Started</span>
+            <span>Contact</span>
             <span className="flex items-center justify-center w-4 h-4 rounded bg-[#131311] text-[#C6FD50]">
               <ArrowUpRight size={11} strokeWidth={3} />
             </span>
@@ -143,7 +143,7 @@ export default function Header({ activeSection = 'home', onNavigate }) {
               onClick={(e) => handleNavClick(e, '#contact')}
               className="mt-2 flex items-center justify-center gap-2 py-3 rounded-[9px] border-[1.5px] border-[#131311] bg-[#C6FD50] text-[#131311] text-[13px] font-bold uppercase tracking-wider shadow-[3px_2.5px_0px_0px_#131311]"
             >
-              <span>Get Started</span>
+              <span>Contact</span>
               <ArrowUpRight size={14} strokeWidth={3} />
             </a>
           </div>

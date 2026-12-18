@@ -13,32 +13,32 @@ const BlogPage = () => {
     // Your Blog Data
     const posts = [
         {
-            title: "The Future of Modular Education",
-            excerpt: "Exploring how micro-services and modular UI components are changing the way we build EdTech ecosystems.",
-            content: "Modular education isn't just about breaking down subjects; it's about breaking down the tech stack. By using isolated components for smart note-taking and real-time community tools, we can create a personalized learning experience that scales. This approach allows developers to swap out AI engines or payment gateways without rebuilding the entire architecture.",
+            title: "Designing learning apps in modules",
+            excerpt: "How separate features make a learning app easier to change.",
+            content: "Notes, discussions, and payments serve different needs in a learning app. Giving each feature a clear interface makes it easier to update one part of the app. For example, you can change how notes are summarized while keeping the note editor and discussion tools intact.",
             date: "May 2026",
             category: "Ideas",
-            readingTime: "4 min read"
+            readingTime: "1 min read"
         },
         {
-            title: "Why I'm Moving Away from Heavy Frameworks",
-            excerpt: "A shout regarding the bloat in modern web dev. Sometimes, keeping it light with vanilla logic is all you need.",
-            content: "We've reached a point where 'Hello World' apps are 50MB. I'm starting to appreciate the simplicity of Vite and minimal dependencies. If the project doesn't require complex state management, why are we forcing heavy libraries into it? Let's get back to writing clean, high-performance code that doesn't punish the user's browser.",
+            title: "When a web app needs fewer dependencies",
+            excerpt: "How I decide when a library earns its place.",
+            content: "I start with the simplest setup that supports the app. For a small interface, local state often covers what I need. I add a library when it solves a problem I can point to, such as coordinating shared state across screens.",
             date: "April 2026",
-            category: "Shouts",
-            readingTime: "3 min read"
+            category: "Web",
+            readingTime: "1 min read"
         },
         {
-            title: "Scaling Payments in Real-time",
-            excerpt: "Deep dive into managing payment lifecycles and inventory webhooks without losing sleep.",
-            content: "Integration is the easy part; handling the edge cases is where the work lies. From partial refunds to expired sessions, your backend needs to be resilient. I've found that implementing a robust logging system for webhooks is the only way to maintain sanity when managing high-volume transactions.",
+            title: "What to test in a payment integration",
+            excerpt: "How refunds, expired sessions, and payment notifications affect orders.",
+            content: "A checkout needs to handle more than a successful payment. Test partial refunds, expired sessions, and duplicate payment notifications. Log each notification with its order ID so you can trace what happened when a payment and an order disagree.",
             date: "March 2026",
             category: "Tech",
-            readingTime: "6 min read"
+            readingTime: "1 min read"
         }
     ];
 
-    const categories = ["All", "Shouts", "Ideas", "Tech"];
+    const categories = ["All", "Web", "Ideas", "Tech"];
 
     const filteredPosts = posts.filter(post => {
         const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -58,9 +58,9 @@ const BlogPage = () => {
             <main className="flex-grow max-w-4xl mx-auto px-6 mt-16 md:mt-24 w-full mb-20">
                 <header className="mb-12">
                     <h1 className={`text-[28px] md:text-[32px] font-bold mb-4 transition-colors ${isDarkMode ? 'text-white' : 'text-black'}`}>
-                        Shouts & Ideas<span className="text-blue-500">.</span>
+                        Engineering notes<span className="text-blue-500">.</span>
                     </h1>
-                    <p className="text-[15px] opacity-70">A space for my latest thoughts, tech rants, and architectural ideas.</p>
+                    <p className="text-[15px] opacity-70">Short notes on building software, from learning apps to checkout.</p>
                 </header>
 
                 {/* Filter & Search Bar */}
@@ -69,7 +69,7 @@ const BlogPage = () => {
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 opacity-40" size={16} />
                         <input
                             type="text"
-                            placeholder="Search thoughts..."
+                            placeholder="Search posts"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className={`w-full pl-10 pr-4 py-2 text-sm rounded-xl border transition-all outline-none ${isDarkMode

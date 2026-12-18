@@ -1,0 +1,4 @@
+.project-screen { margin: 0; background: #141414; border-radius: 9px; overflow: hidden; }
+.project-screen img { width: 100%; aspect-ratio: 4/3; display: block; object-fit: contain; }
+.shelf .project-screen { margin: 14px 0; }
+.sample:not(:has(.project-screen)) { grid-template-columns: 1fr; }

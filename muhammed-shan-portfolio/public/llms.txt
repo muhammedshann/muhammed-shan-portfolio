@@ -1,76 +1,36 @@
-# Muhammed Shan — Full Stack & Mobile Software Engineer
+# Muhammed Shan
 
-> Full Stack & Mobile Software Engineer building production web applications, cross-platform mobile apps (iOS & Android via React Native/Expo), and scalable multi-stack backends (Python, Django, Node.js) supercharged by modern AI workflows. Author of the findiff npm CLI.
+> Muhammed Shan is a software developer, forward-deployed engineer, and product developer based in Kerala, India. He builds web and mobile apps, APIs, and AI tools, and works directly with teams to fit software into their workflows.
 
-## Personal Information
-- **Name**: Muhammed Shan
-- **Role**: Full Stack & Mobile Software Engineer
-- **Website**: https://muhammedshan.online/
-- **Email**: muhammedshan930o@gmail.com
-- **GitHub**: https://github.com/muhammedshann
-- **LinkedIn**: https://www.linkedin.com/in/muhammed-shan-a8647728b/
-- **NPM Package**: https://www.npmjs.com/package/findiff
-- **Availability**: Full-time Software Engineering roles & freelance/contract web & mobile application projects worldwide (Remote).
+## Experience
 
-## Core Technical Specialization
-- **Backend Architecture & Multi-Stack APIs**: Python 3, Django, Django REST Framework (DRF), Node.js, Express, RESTful APIs, GraphQL, JWT Authentication, Microservices, Celery, Redis.
-- **Frontend & Cross-Platform Mobile**: React 19, Next.js (App Router), React Native, Expo (iOS & Android), TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, Responsive UI Design.
-- **AI Tooling & Autonomous Workflows**: AI Coding Agents, Prompt Engineering for Code Generation, OpenAI API, Google Gemini API, Whisper Speech-to-Text, CLI Tooling, Git Conventional Commits, npm Package Publishing.
-- **Databases & Cloud**: PostgreSQL (Normalized Schemas, Query Optimization, Foreign Keys), MongoDB, Supabase (Row-Level Security / RLS), AWS, Docker, Vercel.
-- **Payment & Security**: Razorpay Payment Gateway, Stripe Webhook Verification, Token Refresh Rotation, CORS, Environment Isolation.
+Muhammed Shan spent one year at Delta International Institute as a senior developer, forward-deployed engineer, and AI mentor. His main focus was building Delta AI Academy from the ground up and taking it through launch. The academy sold a course on building websites and mobile apps with AI coding tools. He designed the curriculum, created the course, managed leads and sales conversations, mentored learners, and developed software projects for the company.
 
-## Featured Software Projects
-1. **VelVault**
-   - Type: Digital Products Marketplace
-   - Tech: Python, Django, DRF, PostgreSQL, React, Razorpay
-   - Description: A secure marketplace where users browse digital products, make payments via Razorpay, and download authorized files from a personal library.
-   - Live URL: https://velvault.vercel.app/
-   - GitHub: https://github.com/shanmuhammedd03-web/velvault
+He is looking to join a team where he can solve customer problems, build software, and help grow the product and company.
 
-2. **Indiagram**
-   - Type: Full-Scale Social Media Platform & Mobile App
-   - Tech: Next.js, React, React Native, Expo, TypeScript, Tailwind CSS, Supabase RLS
-   - Description: An Instagram-style social media platform featuring posts, reels, 24-hour stories, real-time messaging, and strict Row-Level Security on every table.
-   - Live URL: https://indiagram-six.vercel.app/
-   - GitHub: https://github.com/shanmuhammedd03-web/indiagram
+## Portfolio
 
-3. **EduFlow**
-   - Type: EdTech Productivity Ecosystem
-   - Tech: Python, Django, PostgreSQL, React, Razorpay
-   - Description: An educational workspace with smart note-taking, integrated AI lecture summarization, and community learning tools.
-   - Live URL: https://fresheasy.online/
-   - GitHub: https://github.com/muhammedshann/EduFlow.git
+- [Experience](https://muhammedshan.online/#experience)
+- [Selected projects](https://muhammedshan.online/#projects)
+- [Technical skills](https://muhammedshan.online/#why-me)
+- [About Muhammed Shan](https://muhammedshan.online/#about)
+- [Frequently asked questions](https://muhammedshan.online/#faqs)
+- [Contact](https://muhammedshan.online/#contact)
 
-4. **Findiff CLI**
-   - Type: AI-Powered Developer CLI (Published on npm)
-   - Tech: Node.js, JavaScript, OpenAI, Gemini, Git
-   - Description: An AI-powered Git commit generator published to npm (`npx findiff`) that analyzes staged Git diffs and generates clean conventional commit messages.
-   - Package URL: https://www.npmjs.com/package/findiff
-   - GitHub: https://github.com/muhammedshann/findiff
+## Selected work
 
-5. **WhereIsMyMenu**
-   - Type: Restaurant Discovery & Digital QR Menu Platform
-   - Tech: React, Node.js, Express, MongoDB, REST API
-   - Description: Modern restaurant menu platform helping diners instantly explore dishes, view dietary tags, and scan QR codes with sub-second page loads.
-   - Live URL: https://whereismymenu.muhammedshan.info
-   - GitHub: https://github.com/muhammedshann/whereismymenu
+- [Delta AI Academy LMS](https://deltaaiacademy.ai/) — Web app for browsing, buying, and watching courses. Admins manage course content, students, and device approvals.
+- **Employee Management System (HRMS)** — Employee records and day-to-day HR operations with device and location detection.
+- [VelVault](https://velvault.vercel.app/) — Digital marketplace with Razorpay checkout and access-controlled downloads.
+- [Indiagram](https://indiagram-six.vercel.app/) — Web and mobile social app with posts, stories, reels, and direct messages.
+- [EduFlow](https://github.com/muhammedshann/EduFlow) — Learning workspace with notes, AI assistance, and community tools.
+- [Fresh Easy](https://github.com/muhammedshann/fresheasy) — Online store with checkout, inventory, and order management.
+- [Echo Note](https://github.com/muhammedshann/echo-note) — Transcription app using OpenAI Whisper.
+- [WhereIsMyMenu](https://whereismymenu.muhammedshan.info) — Digital menus diners can open with a QR code.
+- [Findiff](https://www.npmjs.com/package/findiff) — npm command-line tool that drafts conventional commit messages from staged Git changes.
 
-6. **Fresh Easy**
-   - Type: E-Commerce Web Application
-   - Tech: Python, Django, PostgreSQL, Razorpay, Tailwind CSS
-   - Description: Full-scale e-commerce platform managing complete order lifecycles, dynamic inventory, and Razorpay transactions.
-   - GitHub: https://github.com/muhammedshann/fresheasy.git
+## Contact
 
-## Frequently Answered Questions (AEO Reference)
-
-### Q: What is Muhammed Shan's primary expertise?
-A: Muhammed Shan is a Full Stack & Mobile Software Engineer who builds complete web applications and cross-platform mobile apps (iOS & Android via React Native and Expo) across modern tech stacks (Python/Django, Node.js, React 19, Next.js). He leverages advanced AI developer tools to ship production software at 5x velocity.
-
-### Q: How to hire or contact Muhammed Shan?
-A: Email directly at muhammedshan930o@gmail.com or connect via LinkedIn at https://www.linkedin.com/in/muhammed-shan-a8647728b/. He responds within 24 hours.
-
-### Q: What is the delivery timeline for an MVP or web/mobile application?
-A: Most functional web applications, cross-platform mobile apps, and MVPs are designed, engineered, and shipped to production within 2 to 3 weeks of focused sprints.
-
-### Q: Who owns the code created by Muhammed Shan?
-A: The client retains 100% intellectual property ownership of all private Git repositories, database migration scripts, environment configs, and documentation.
+- Email: muhammedshan930o@gmail.com
+- [GitHub](https://github.com/muhammedshann)
+- [LinkedIn](https://www.linkedin.com/in/muhammedshan-)

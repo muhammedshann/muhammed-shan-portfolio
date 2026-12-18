@@ -1,3 +1,4 @@
+import { profile } from '../src/portfolio-content';
 import React, { useState } from 'react';
 import Header from '../src/Components/Header';
 import Footer from '../src/Components/Footer';
@@ -31,7 +32,7 @@ const ContactPage = () => {
             Get in touch<span className="text-blue-500">.</span>
           </h1>
           <p className="text-[15px] max-w-xl opacity-80">
-            Have a project in mind or just want to say hi? I'm always open to discussing new opportunities.
+            {profile.nextRole}
           </p>
         </header>
 
@@ -103,7 +104,7 @@ const ContactPage = () => {
                 </div>
                 <h4 className={`text-lg font-semibold mb-2 ${isDarkMode ? 'text-white' : 'text-black'}`}>Muhammed Shan - Resume</h4>
                 <p className="text-[13px] mb-8 opacity-70 max-w-[250px]">
-                  Mobile browsers cannot display multi-page PDFs cleanly. Please open it in your native viewer.
+                  Open the résumé as a PDF to read it on your phone.
                 </p>
                 <a
                   href={resumeUrl}

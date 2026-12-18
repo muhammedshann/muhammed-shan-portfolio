@@ -1,0 +1,38 @@
+.liquid-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: difference;
+  visibility: hidden;
+}
+.liquid-cursor.visible { visibility: visible; }
+.liquid-cursor-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.liquid-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  translate: -50% -50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transition: scale .2s ease;
+}
+.liquid-cursor-position.over-link .liquid-cursor-dot { scale: .72; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .liquid-cursor-active .folio, .liquid-cursor-active .folio * { cursor: none !important; }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .liquid-cursor { display: none; }
+}

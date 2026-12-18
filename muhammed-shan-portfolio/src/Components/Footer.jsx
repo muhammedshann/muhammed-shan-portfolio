@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 
+import { profile } from '../portfolio-content';
+
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -18,7 +20,7 @@ export default function Footer() {
               <span>shan.</span>
             </div>
             <p className="text-[12px] mt-1 text-[#6C6C6A] dark:text-[#B9B9B7]">
-              Full Stack &amp; Mobile Engineer · AI-Powered Web &amp; App Development.
+              {profile.roles.join(' · ')}
             </p>
           </div>
 
@@ -35,7 +37,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/muhammedshan-"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
@@ -65,7 +67,6 @@ export default function Footer() {
         {/* Bottom copyright line */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[12px] text-[#6C6C6A] dark:text-[#B9B9B7] gap-3">
           <p>© {new Date().getFullYear()} Muhammed Shan. All rights reserved.</p>
-          <p className="font-mono text-[11px]">ONE Developer · Web, Mobile &amp; AI · Shipped Fast</p>
         </div>
       </div>
     </footer>

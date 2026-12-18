@@ -1,124 +1,12 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import {
-  Boxes,
-  Braces,
-  Cloud,
-  Code2,
-  Cpu,
-  Database,
-  GitBranch,
-  Globe2,
-  Layers3,
-  Server,
-  TerminalSquare,
-  Workflow,
-} from 'lucide-react';
 import Header from '../src/Components/Header';
 import Footer from '../src/Components/Footer';
+import Skills from '../src/Components/Skills';
 import Image from '../src/assets/MuhammedShanAbout.jpeg';
 
 
-/* ─── Tech Marquee Data ──────────────────────────────────────── */
-const techRows = [
-  [
-    { name: 'React', icon: Code2, color: '#61dafb', glow: 'shadow-cyan-500/20' },
-    { name: 'JavaScript', icon: Braces, color: '#f7df1e', glow: 'shadow-yellow-400/20' },
-    { name: 'Django', icon: Server, color: '#44b78b', glow: 'shadow-emerald-500/20' },
-    { name: 'Python', icon: TerminalSquare, color: '#3776ab', glow: 'shadow-blue-500/20' },
-    { name: 'REST APIs', icon: Workflow, color: '#ff6b6b', glow: 'shadow-rose-500/20' },
-    { name: 'PostgreSQL', icon: Database, color: '#4169e1', glow: 'shadow-indigo-500/20' },
-  ],
-  [
-    { name: 'MongoDB', icon: Database, color: '#47a248', glow: 'shadow-green-500/20' },
-    { name: 'AWS', icon: Cloud, color: '#ff9900', glow: 'shadow-orange-500/20' },
-    { name: 'System Design', icon: Boxes, color: '#a78bfa', glow: 'shadow-violet-500/20' },
-    { name: 'Git', icon: GitBranch, color: '#f05032', glow: 'shadow-red-500/20' },
-    { name: 'Frontend', icon: Layers3, color: '#38bdf8', glow: 'shadow-sky-500/20' },
-    { name: 'Backend', icon: Cpu, color: '#c084fc', glow: 'shadow-purple-500/20' },
-  ],
-  [
-    { name: 'Tailwind CSS', icon: Layers3, color: '#38bdf8', glow: 'shadow-cyan-500/20' },
-    { name: 'Framer Motion', icon: Workflow, color: '#f472b6', glow: 'shadow-pink-500/20' },
-    { name: 'Django REST', icon: Globe2, color: '#10b981', glow: 'shadow-emerald-500/20' },
-    { name: 'Architecture', icon: Boxes, color: '#818cf8', glow: 'shadow-indigo-500/20' },
-    { name: 'Deployment', icon: Cloud, color: '#60a5fa', glow: 'shadow-blue-500/20' },
-    { name: 'Clean Code', icon: Code2, color: '#f8fafc', glow: 'shadow-white/10' },
-  ],
-];
-
 const MotionDiv = motion.div;
-
-/* ─── Tech Card ──────────────────────────────────────────────── */
-const TechCard = ({ tech }) => {
-  const Icon = tech.icon;
-  return (
-    <div
-      className={`group relative flex h-14 w-36 shrink-0 items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.055] px-3 shadow-xl ${tech.glow} backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.09] sm:h-16 sm:w-44 sm:gap-3 sm:px-4`}
-    >
-      <div className="absolute inset-px rounded-xl bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-70" />
-      <div
-        className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-black/40 sm:h-9 sm:w-9"
-        style={{ boxShadow: `0 0 20px ${tech.color}33` }}
-      >
-        <Icon size={17} strokeWidth={1.8} style={{ color: tech.color }} />
-      </div>
-      <div className="relative min-w-0">
-        <p className="truncate text-[12px] font-semibold text-white sm:text-[13px]">{tech.name}</p>
-        <p className="mt-0.5 text-[8px] font-medium uppercase tracking-[0.18em] text-white/35 sm:text-[9px] sm:tracking-[0.2em]">
-          Stack
-        </p>
-      </div>
-    </div>
-  );
-};
-
-/* ─── Tech Marquee Row ───────────────────────────────────────── */
-const TechMarqueeRow = ({ items, reverse = false, offset = 0, isActive = true }) => {
-  const marqueeItems = [...items, ...items];
-  const startX = reverse ? '-50%' : '0%';
-  const endX = reverse ? '0%' : '-50%';
-  return (
-    <MotionDiv
-      className="flex w-max gap-4"
-      initial={{ x: startX }}
-      animate={{ x: isActive ? endX : startX }}
-      transition={{ duration: 28 + offset, repeat: Infinity, ease: 'linear' }}
-    >
-      {marqueeItems.map((tech, index) => (
-        <TechCard key={`${tech.name}-${index}`} tech={tech} />
-      ))}
-    </MotionDiv>
-  );
-};
-
-/* ─── Technology Showcase ────────────────────────────────────── */
-const TechnologyShowcase = () => {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { margin: '160px 0px 160px 0px' });
-  const shouldReduceMotion = useReducedMotion();
-  const isActive = isInView && !shouldReduceMotion;
-
-  return (
-    <section ref={sectionRef} className="relative overflow-hidden rounded-2xl border border-white/10 bg-black px-3 py-6 shadow-2xl shadow-blue-950/30 sm:rounded-3xl sm:px-6 sm:py-8 md:py-10">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:44px_44px] opacity-[0.16]" />
-      <div className="absolute -left-28 top-4 h-72 w-72 rounded-full bg-blue-600/25 blur-3xl" />
-      <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <div className="relative -mx-4 space-y-2.5 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:-mx-8 sm:space-y-3 sm:py-2">
-        <div className="translate-x-4 sm:translate-x-8">
-          <TechMarqueeRow items={techRows[0]} offset={0} isActive={isActive} />
-        </div>
-        <div className="-translate-x-12 sm:-translate-x-20">
-          <TechMarqueeRow items={techRows[1]} reverse offset={6} isActive={isActive} />
-        </div>
-        <div className="translate-x-1 sm:translate-x-2">
-          <TechMarqueeRow items={techRows[2]} offset={10} isActive={isActive} />
-        </div>
-      </div>
-    </section>
-  );
-};
 
 /* ─── Animated wrapper ───────────────────────────────────────── */
 const FadeUp = ({ children, delay = 0, className = '' }) => {
@@ -141,23 +29,23 @@ const FadeUp = ({ children, delay = 0, className = '' }) => {
 const mindsetItems = [
   {
     num: '01',
-    title: 'Plan for Scale & Future',
-    body: 'I design the architecture with growth in mind, ensuring the solution can evolve as your business expands.',
+    title: 'Understand the workflow',
+    body: 'I talk to the people who will use the product and learn which task they need help with.',
   },
   {
     num: '02',
-    title: 'Execute Efficiently',
-    body: 'I turn the plan into clean, high‑quality code, delivering functional features on schedule.',
+    title: 'Build a working version',
+    body: 'I build the core workflow so the team can try it early.',
   },
   {
     num: '03',
-    title: 'Gather Real Feedback',
-    body: 'I release early to real users, listening to their experiences to refine and improve the product.',
+    title: 'Test with users',
+    body: 'I watch where users get stuck and use their feedback to decide what to change.',
   },
   {
     num: '04',
-    title: 'Deliver Excellence',
-    body: 'Combining research, testing, and continuous iteration, I ensure the final product meets the highest standards and delights users.',
+    title: 'Launch and document',
+    body: 'I deploy the release and document how to run and maintain it.',
   },
 ];
 
@@ -188,10 +76,10 @@ const AboutPage = () => {
             {/* Heading block */}
             <div>
               <h1 className="text-[28px] font-bold leading-tight text-white md:text-[36px]">
-                About me<span className="text-blue-500">.</span>
+                About Muhammed Shan<span className="text-blue-500">.</span>
               </h1>
               <p className="mt-1 text-[13px] font-medium text-white/30">
-                Full Stack Developer · Creative Builder
+                Software Developer · Forward-Deployed Engineer · Product Developer
               </p>
               {/* Status pill */}
               <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.025] px-3 py-1">
@@ -214,21 +102,10 @@ const AboutPage = () => {
         <FadeUp>
           <section className="max-w-2xl">
             <p className="text-[17px] font-light leading-[1.7] text-white/90 md:text-[19px]">
-              I am a{' '}
-              <span className="font-medium text-white border-b border-blue-500/40">
-                Full Stack Developer & Creative Builder
-              </span>{' '}
-              focused on crafting modern digital experiences that feel fast,
-              intelligent, and visually impactful.
+              I build web and mobile products and work directly with teams to fit the software into how they work.
             </p>
             <p className="mt-4 text-[14px] leading-relaxed text-white/40 md:text-[15px]">
-              I combine clean engineering with creative thinking to build
-              products that are both functional and memorable. From responsive
-              frontend interfaces to scalable backend systems, I focus on
-              creating seamless digital experiences powered by modern
-              technologies and thoughtful execution. My goal is not just to
-              develop applications, but to create products people genuinely
-              enjoy using.
+              I start by understanding the workflow. Then I help choose what to build, connect it to the tools people already use, and improve it with feedback.
             </p>
           </section>
         </FadeUp>
@@ -239,7 +116,6 @@ const AboutPage = () => {
             {[
               ['Based in', 'India'],
               ['Focus', 'Full Stack Development'],
-              ['Stack', 'React · Django · Python'],
             ].map(([label, value]) => (
               <div key={label}>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">{label}</p>
@@ -290,19 +166,10 @@ const AboutPage = () => {
           </div>
         </div>
 
-        {/* ───────── Tech Showcase ───────── */}
         <div className="mt-10 md:mt-12">
-          <FadeUp>
-            <div className="mb-8 flex items-center gap-4">
-              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-blue-400">
-                Technologies
-              </h2>
-              <div className="h-px flex-1 bg-gradient-to-r from-blue-500/15 to-transparent" />
-            </div>
-          </FadeUp>
-          <FadeUp>
-            <TechnologyShowcase />
-          </FadeUp>
+          <div className="dark">
+            <Skills />
+          </div>
         </div>
 
         <div className="h-8 md:h-12" />

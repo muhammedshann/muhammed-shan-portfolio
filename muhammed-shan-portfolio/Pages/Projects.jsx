@@ -1,3 +1,4 @@
+import { projectsData } from '../src/portfolio-content';
 import React from 'react';
 import Header from '../src/Components/Header';
 import Footer from '../src/Components/Footer';
@@ -5,11 +6,13 @@ import { useTheme } from '../src/useTheme';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 
 const ProjectCard = ({ project, index, isDarkMode, isMobile = false }) => {
+  const href = project.liveUrl || project.github;
+  const Card = href ? 'a' : 'article';
+  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+
   return (
-    <a
-      href={project.liveUrl || project.github}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Card
+      {...linkProps}
       className={`group relative overflow-hidden border rounded-2xl p-7 flex flex-col h-full transition-all duration-500 ${
         isMobile
           ? 'shadow-2xl hover:scale-[1.01]'
@@ -57,7 +60,7 @@ const ProjectCard = ({ project, index, isDarkMode, isMobile = false }) => {
             background: `${project.accent}12`,
           }}
         >
-          {project.category}
+          {project.badge}
         </span>
         <ArrowUpRight
           size={20}
@@ -90,117 +93,55 @@ const ProjectCard = ({ project, index, isDarkMode, isMobile = false }) => {
         ))}
       </div>
 
-      {/* Action Buttons */}
-      <div className="relative flex items-center gap-3 mt-auto pt-4 border-t border-dashed border-current/10">
-        {/* GitHub Button */}
-        <span
-          onClick={(e) => {
-            e.preventDefault();
-            window.open(project.github, '_blank', 'noopener,noreferrer');
-          }}
-          className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${isDarkMode
-            ? 'hover:bg-white hover:text-black text-[#888]'
-            : 'hover:bg-black hover:text-white text-neutral-400'}`}
-          title="View Source Code"
-        >
-          <Github size={18} />
-        </span>
+      {href && (
+        <div className="relative flex items-center gap-3 mt-auto pt-4 border-t border-dashed border-current/10">
+          {project.github && (
+            <span
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(project.github, '_blank', 'noopener,noreferrer');
+              }}
+              className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${isDarkMode
+                ? 'hover:bg-white hover:text-black text-[#888]'
+                : 'hover:bg-black hover:text-white text-neutral-400'}`}
+              title="View Source Code"
+            >
+              <Github size={18} />
+            </span>
+          )}
 
-        {/* Live Link Button (Only shows if liveUrl exists) */}
-        {project.liveUrl && (
+          {/* Live Link Button (Only shows if liveUrl exists) */}
+          {project.liveUrl && (
+            <span
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+              }}
+              className="inline-flex items-center gap-2 text-[12px] font-bold px-4 py-2 rounded-lg text-white transition-all duration-300 cursor-pointer"
+              style={{ background: project.accent }}
+            >
+              Visit
+              <ExternalLink size={14} />
+            </span>
+          )}
+
+          {/* View label pushed right */}
           <span
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-            }}
-            className="inline-flex items-center gap-2 text-[12px] font-bold px-4 py-2 rounded-lg text-white transition-all duration-300 cursor-pointer"
-            style={{ background: project.accent }}
+            className="ml-auto text-[11px] font-semibold uppercase tracking-wider opacity-0 -translate-x-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0"
+            style={{ color: project.accent }}
           >
-            Visit
-            <ExternalLink size={14} />
+            {project.liveUrl ? 'Live' : 'Explore'}
           </span>
-        )}
-
-        {/* View label pushed right */}
-        <span
-          className="ml-auto text-[11px] font-semibold uppercase tracking-wider opacity-0 -translate-x-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0"
-          style={{ color: project.accent }}
-        >
-          {project.liveUrl ? 'Live' : 'Explore'}
-        </span>
-      </div>
-    </a>
+        </div>
+      )}
+    </Card>
   );
 };
 
 const ProjectsPage = () => {
   const { isDarkMode } = useTheme();
 
-  const projects = [
-    {
-      title: "VelVault",
-      category: "Digital Marketplace",
-      accent: "#3b82f6",
-      description: "A digital products marketplace where users browse across categories, purchase digital goods, and securely download and keep them in a personal library. Engineered per-request authorized file delivery with a Razorpay-powered checkout and entitlement system.",
-      tags: ["Python", "Django", "DRF", "PostgreSQL", "React", "Razorpay"],
-      github: "https://github.com/shanmuhammedd03-web/velvault",
-      liveUrl: "https://velvault.vercel.app/"
-    },
-    {
-      title: "Indiagram",
-      category: "Social Platform",
-      accent: "#ec4899",
-      description: "A full-scale, Instagram-style social media platform with posts, reels, 24-hour stories, real-time direct messaging, and a personalised home feed. Built with row-level security on every table for a secure, multi-user experience.",
-      tags: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase","Native", "expo"],
-      github: "https://github.com/shanmuhammedd03-web/indiagram",
-      liveUrl: "https://indiagram-six.vercel.app/"
-    },
-    {
-      title: "EduFlow",
-      category: "EdTech Platform",
-      accent: "#a855f7",
-      description: "A comprehensive educational productivity ecosystem. Engineered modular features including smart note-taking, integrated AI assistance, and real-time community engagement tools.",
-      tags: ["Python", "Django", "PostgreSQL", "React", "Razorpay"],
-      github: "https://github.com/muhammedshann/EduFlow.git",
-      liveUrl: "https://fresheasy.online/"
-    },
-    {
-      title: "Fresh Easy",
-      category: "E-Commerce",
-      accent: "#10b981",
-      description: "Architected a full-scale E-commerce platform managing the complete order lifecycle—from secure Razorpay payment integration to dynamic inventory management.",
-      tags: ["Python", "Django", "PostgreSQL", "Razorpay", "Tailwind"],
-      github: "https://github.com/muhammedshann/fresheasy.git",
-      liveUrl: ""
-    },
-    {
-      title: "Echo Note",
-      category: "AI Transcription",
-      accent: "#06b6d4",
-      description: "A specialized AI-driven transcription service. Implemented OpenAI Whisper for high-precision, real-time speech-to-text conversion with a focus on low-latency processing.",
-      tags: ["Python", "Django", "React", "OpenAI", "PostgreSQL"],
-      github: "https://github.com/muhammedshann/echo-note",
-      liveUrl: ""
-    },
-    {
-      title: "WhereIsMyMenu",
-      category: "Restaurant Tech",
-      accent: "#f59e0b",
-      description: "A modern restaurant discovery and digital menu platform that helps users instantly access restaurant menus, explore dishes, and improve the dining experience through a clean and responsive interface.",
-      tags: ["React", "Node.js", "JavaScript", "MongoDB", "Express", "REST API", "UI/UX"],
-      github: "https://github.com/muhammedshann/whereismymenu",
-      liveUrl: "https://whereismymenu.muhammedshan.info"
-    },
-    {
-      title: "Findiff",
-      category: "Developer Tool",
-      accent: "#8b5cf6",
-      description: "An AI powered Git commit message generator designed for developers. Built a professional CLI tool that analyzes staged Git changes and generates clean, conventional commit messages.",
-      tags: ["Node.js", "JavaScript", "CLI", "AI", "OpenAI", "Gemini", "NVIDIA", "Git"],
-      github: "https://github.com/muhammedshann/findiff",
-      liveUrl: "https://www.npmjs.com/package/findiff"
-    },
-  ];
+  const projects = projectsData;
 
   return (
     <div className={`flex flex-col min-h-screen transition-colors duration-500 ${isDarkMode
@@ -221,7 +162,7 @@ const ProjectsPage = () => {
             Projects<span className="text-blue-500">.</span>
           </h1>
           <p className="mt-4 text-[15px] max-w-lg opacity-70">
-            A collection of products I've designed and engineered — from marketplaces and social platforms to AI-powered developer tools.
+            Web apps, mobile apps, and developer tools I’ve built.
           </p>
         </div>
 
