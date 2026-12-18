@@ -8,32 +8,32 @@ export const profile = {
   title: 'Muhammed Shan | Forward-Deployed Engineer & Product Developer',
   summary: 'I build web and mobile products, work directly with customers, and turn what I learn into decisions about what to build next.',
   stack: 'I use React and Next.js for web apps, React Native and Expo for mobile apps, and Django or Node.js for backends. My projects use PostgreSQL, Supabase, and MongoDB for data.',
-  bio: 'I’m a developer based in Kerala, India. My work spans building software, building Delta AI Academy from the ground up, and working directly with customers and learners.',
+  bio: 'I’m a developer based in Kerala, India. My work spans building software, building an AI education program from the ground up, and working directly with customers and learners.',
   nextRole: 'I’m looking to join a team with a real customer problem to solve. I want to help shape what we build, write the software, and stay close to customers as we grow the product and the company.',
   description: 'Muhammed Shan is a software developer, forward-deployed engineer, and product developer with experience building web and mobile products and leading an AI-assisted development course.',
 };
 
 export const experience = {
-  employer: 'Delta International Institute',
-  academy: 'Delta AI Academy',
+  title: 'Building products with customers',
+  focus: 'Software development · Customer delivery · AI education',
   duration: '1 year',
   roles: ['Senior Developer', 'Forward-Deployed Engineer', 'AI Mentor'],
-  summary: 'At Delta International Institute, my main focus was building Delta AI Academy from the ground up and taking it through launch. The academy sold a course that taught people how to build websites and mobile apps using AI coding tools.',
+  summary: 'I spent a year developing software, working directly with customers, and building an AI-assisted development course from idea to launch. My work covered engineering, product development, sales conversations, and mentoring.',
   responsibilities: [
     {
-      title: 'Develop company projects',
-      description: 'I worked on and developed software projects for Delta International Institute alongside my course and mentoring responsibilities.',
+      title: 'Build software products',
+      description: 'I developed web applications and business software, from learning management to employee management systems.',
     },
     {
-      title: 'Plan and build the course',
+      title: 'Design and launch AI courses',
       description: 'I designed the curriculum and created lessons on using AI tools to build websites and mobile apps.',
     },
     {
-      title: 'Work with leads and clients',
+      title: 'Work directly with customers',
       description: 'I managed leads and client relationships, handled sales conversations, and explained what learners could expect from the course.',
     },
     {
-      title: 'Mentor learners',
+      title: 'Mentor developers and learners',
       description: 'I taught web and mobile development with AI tools and guided learners as they worked on their projects.',
     },
   ],
@@ -79,6 +79,7 @@ export const projectsData = [
   },
   {
     title: "Employee Management System",
+    demo: "/project-demos/hrms-delta.mp4",
     category: "Full Stack",
     badge: "Human Resources Management System",
     accent: "#0f766e",
@@ -87,6 +88,7 @@ export const projectsData = [
   },
   {
     title: "VelVault",
+    demo: "/project-demos/velvault.mp4",
     category: "Full Stack",
     badge: "Digital Marketplace",
     accent: "#3b82f6",
@@ -130,6 +132,7 @@ export const projectsData = [
   },
   {
     title: "Echo Note",
+    demo: "/project-demos/echo-note.mp4",
     category: "AI & Tools",
     badge: "AI Transcription",
     accent: "#06b6d4",
@@ -150,6 +153,16 @@ export const projectsData = [
     liveUrl: "https://whereismymenu.muhammedshan.info"
   },
   {
+    title: "Signalroom (TradingSignals)",
+    demo: "/project-demos/trading-signals.mp4",
+    category: "Full Stack",
+    badge: "Membership Platform",
+    accent: "#2563eb",
+    description: "A membership platform for a trading research community, with plan purchases, payment verification, member accounts and Telegram access management.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Razorpay", "Telegram"],
+    github: "https://github.com/muhammedshann/trading-signals"
+  },
+  {
     title: "Findiff",
     category: "AI & Tools",
     badge: "Developer CLI",
@@ -160,6 +173,17 @@ export const projectsData = [
     liveUrl: "https://www.npmjs.com/package/findiff"
   },
 ];
+
+export const selectedProjects = [
+  'Delta AI Academy LMS',
+  'Employee Management System',
+  'VelVault',
+  'EduFlow',
+  'Fresh Easy',
+  'WhereIsMyMenu',
+  'Echo Note',
+  'Signalroom (TradingSignals)',
+].map(title => projectsData.find(project => project.title === title));
 
 export const faqsData = [
   {
@@ -172,7 +196,7 @@ export const faqsData = [
   },
   {
     q: 'What did you do as an AI mentor?',
-    a: 'At Delta AI Academy, I designed the curriculum and mentored learners as they built websites and mobile apps with AI coding tools.',
+    a: 'I designed the curriculum and mentored learners as they built websites and mobile apps with AI coding tools.',
   },
   {
     q: 'What technologies do you work with?',

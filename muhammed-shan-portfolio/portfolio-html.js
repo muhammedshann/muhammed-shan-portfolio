@@ -1,4 +1,4 @@
-import { experience, faqsData, profile, projectsData, skills } from './src/portfolio-content.js';
+import { experience, faqsData, profile, selectedProjects, skills } from './src/portfolio-content.js';
 
 const escapeHtml = (value) => value
   .replaceAll('&', '&amp;')
@@ -58,7 +58,7 @@ function portfolioMetadata() {
 }
 
 function portfolioFallback() {
-  const projects = projectsData.map(({ title, badge, description, github, liveUrl }) => `
+  const projects = selectedProjects.map(({ title, badge, description, github, liveUrl }) => `
         <article>
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(badge)}. ${escapeHtml(description)}</p>
@@ -107,8 +107,8 @@ function portfolioFallback() {
       </section>
       <section id="experience">
         <h2>Experience</h2>
-        <h3>${escapeHtml(experience.academy)}</h3>
-        <p>${escapeHtml(experience.employer)} · ${escapeHtml(experience.duration)}</p>
+        <h3>${escapeHtml(experience.title)}</h3>
+        <p>${escapeHtml(experience.focus)} · ${escapeHtml(experience.duration)}</p>
         <p>${escapeHtml(experience.roles.join(' · '))}</p>
         <p>${escapeHtml(experience.summary)}</p>
         <ul>${responsibilities}
@@ -121,7 +121,7 @@ function portfolioFallback() {
       </section>
       <section id="contact">
         <h2>Contact</h2>
-        <a href="mailto:${profile.email}">Email Muhammed Shan</a>
+        <a href="mailto:${profile.email}">Email Shan</a>
         <a href="${profile.github}">GitHub</a>
         <a href="${profile.linkedin}">LinkedIn</a>
       </section>

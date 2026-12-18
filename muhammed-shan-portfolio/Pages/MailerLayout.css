@@ -597,6 +597,7 @@
   .portrait-greeting { top: 19%; }
   .portrait-name { top: 64%; }
   .portrait-caption { bottom: 5%; font-size: 10px; line-height: 1.5; }
+  .is-pinned .work-project { height: min(calc(100svh - 96px), calc(52vw + 240px)); }
   .folio .work-details h3 { font-size: clamp(21px, 6.1vw, 30px); }
   .folio .work-category { font-size: 10px; margin-top: 4px; }
   .folio .work-description { font-size: 13px; margin-top: 7px; }
@@ -643,11 +644,12 @@
 }
 
 .work-visual .project-demo {
-  background: #101212;
+  overflow: hidden;
 }
 .work-visual .project-demo video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }

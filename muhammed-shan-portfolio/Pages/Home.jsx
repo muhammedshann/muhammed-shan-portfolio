@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { profile, projectsData, experience, faqsData } from '../src/portfolio-content';
+import { profile, selectedProjects, experience, faqsData } from '../src/portfolio-content';
 import WorkflowPreview from '../src/Components/WorkflowPreview';
 import TechStackMarquee from '../src/Components/TechStackMarquee';
 import TechnicalSkills from '../src/Components/TechnicalSkills';
@@ -95,15 +95,10 @@ function ReadingStatement() {
 }
 
 function Button({href,children}) {return <a className="paper-button" href={href}>{children}<ArrowUpRight size={14}/></a>}
-const projectWorkflows = {
-  'Echo Note': ['Speech input', 'OpenAI Whisper', 'Text transcript'],
-  Findiff: ['Staged Git changes', 'AI-generated draft', 'Commit message'],
-};
-
 function SelectedWork() {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(null);
-  const count = projectsData.length;
+  const count = selectedProjects.length;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -187,7 +182,7 @@ function SelectedWork() {
       <h2 id="work-title" className="selected-work-heading">Selected work</h2>
       <div className="work-sticky">
         <div className="work-stage">
-      {projectsData.map((project, index) => (
+      {selectedProjects.map((project, index) => (
         <article className="work-project" key={project.title} style={{ '--project-accent': project.accent }}>
           <div className="work-project-content">
             <div className="work-details">
@@ -201,21 +196,11 @@ function SelectedWork() {
               </div>
             </div>
             <div className="work-visual">
-              {projectWorkflows[project.title] ? (
-                <div className="work-flow">
-                  <span className="work-flow-label">Project workflow</span>
-                  {projectWorkflows[project.title].map((label, step) => (
-                    <React.Fragment key={label}>
-                      {step > 0 && <span className="work-flow-arrow" aria-hidden="true">↓</span>}
-                      <div className="work-flow-node">{label}</div>
-                    </React.Fragment>
-                  ))}
-                </div>
-              ) : <WorkflowPreview project={project.title} demo={project.demo} active={activeIndex === null || activeIndex === index}/>}
+              <WorkflowPreview project={project.title} demo={project.demo} active={activeIndex === null || activeIndex === index}/>
             </div>
           </div>
-          <div className="work-progress" style={{'--work-count': projectsData.length}} aria-hidden="true">
-            {projectsData.map((item, step) => (
+          <div className="work-progress" style={{'--work-count': selectedProjects.length}} aria-hidden="true">
+            {selectedProjects.map((item, step) => (
               <span key={item.title} className={step <= index ? 'completed' : ''}/>
             ))}
           </div>
@@ -223,7 +208,7 @@ function SelectedWork() {
       ))}
         </div>
         <div className="work-progress work-sticky-progress" aria-hidden="true">
-          {projectsData.map((project, index) => (
+          {selectedProjects.map((project, index) => (
             <span key={project.title} className={index <= activeIndex ? 'completed' : ''}/>
           ))}
         </div>
@@ -308,10 +293,10 @@ export default function HomePage({initialSection}) {
     <div className="closing-section-label">Experience <span>{experience.duration}</span></div>
     <div className="experience-layout">
       <div className="experience-intro">
-        <h2 id="experience-title">Building Delta AI Academy</h2>
+        <h2 id="experience-title">{experience.title}</h2>
         <p>{experience.summary}</p>
         <div className="experience-role">
-          <span>Delta International Institute</span>
+          <span>{experience.focus}</span>
           <strong>{experience.roles.join(' / ')}</strong>
         </div>
       </div>
@@ -343,7 +328,7 @@ export default function HomePage({initialSection}) {
   <section id="contact" className="contact" aria-labelledby="contact-title">
     <div className="contact-inner">
       <h2 id="contact-title">Have a problem<br/>worth solving?</h2>
-      <Button href={'mailto:'+profile.email}>Email Muhammed</Button>
+      <Button href={'mailto:'+profile.email}>Email Shan</Button>
     </div>
   </section>
   </main>
