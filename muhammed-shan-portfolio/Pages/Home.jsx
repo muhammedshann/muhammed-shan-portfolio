@@ -104,50 +104,77 @@ function SelectedWork() {
     const section = sectionRef.current;
     const media = gsap.matchMedia();
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add({
+      motion: '(prefers-reduced-motion: no-preference)',
+      phone: '(max-width: 600px) and (orientation: portrait)',
+    }, ({ conditions }) => {
+      if (!conditions.motion) return;
       const articles = Array.from(section.querySelectorAll('.work-project'));
       section.classList.add('is-pinned');
 
-      const stackOffset = 8;
+      const stackOffset = conditions.phone ? 5 : 8;
+      const frontOffset = conditions.phone ? 12 : 24;
       const stackScale = .018;
 
       gsap.set(articles, {
         zIndex: index => articles.length - index,
-        y: index => index * stackOffset - 24,
+        y: index => index * stackOffset - frontOffset,
         scale: index => 1 - index * stackScale,
         visibility: 'visible',
       });
+
+      const cardContents = articles.map(article => article.querySelector('.work-project-content'));
+      if (conditions.phone) gsap.set(cardContents.slice(1), { opacity: 0 });
+
+      function phoneCardHeight(index) {
+        const card = articles[index];
+        const details = card.querySelector('.work-details');
+        const availableHeight = section.querySelector('.work-sticky').clientHeight - 48;
+        const mediaRatio = selectedProjects[index].demo ? 1.5 : 16 / 9;
+        const mediaHeight = Math.min(card.clientWidth / mediaRatio, availableHeight * .47);
+        return Math.min(availableHeight, Math.ceil(mediaHeight + details.scrollHeight + 4));
+      }
 
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.18,
+          scrub: conditions.phone ? 0.22 : 0.18,
           invalidateOnRefresh: true,
         },
       });
 
+      if (conditions.phone) {
+        timeline.set(articles, { height: () => phoneCardHeight(0) }, 0);
+      }
+
       for (let index = 0; index < articles.length - 1; index++) {
-        const start = index + .18;
-        const duration = .82;
+        const delay = conditions.phone ? .09 : .18;
+        const start = index + delay;
+        const duration = 1 - delay;
 
         // Slide the complete front card out above the deck.
         timeline.to(articles[index], {
-          yPercent: -125,
+          // On phones, the card leaves through the top of the viewport.
+          ...(conditions.phone ? { y: () => -window.innerHeight } : { yPercent: -125 }),
           duration,
-          ease: 'none',
+          ease: conditions.phone ? 'sine.out' : 'none',
         }, start);
         timeline.set(articles[index], { visibility: 'hidden' }, index + 1);
+        if (conditions.phone) {
+          timeline.to(cardContents[index + 1], { opacity: 1, duration: .20, ease: 'none' }, start);
+        }
 
         // Every remaining card stays visible and advances one layer.
         for (let next = index + 1; next < articles.length; next++) {
           const depth = next - index - 1;
           timeline.to(articles[next], {
-            y: depth * stackOffset - 24,
+            y: depth * stackOffset - frontOffset,
             scale: 1 - depth * stackScale,
+            ...(conditions.phone ? { height: () => phoneCardHeight(index + 1) } : {}),
             duration,
-            ease: 'none',
+            ease: conditions.phone ? 'sine.out' : 'none',
           }, start);
         }
       }
